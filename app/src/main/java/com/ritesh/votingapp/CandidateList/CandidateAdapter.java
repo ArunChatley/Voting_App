@@ -6,16 +6,18 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
-import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.ritesh.votingapp.AppConstants.NetworkKey;
+import com.ritesh.votingapp.AppConstants.AppConstant;
 import com.ritesh.votingapp.R;
+import com.ritesh.votingapp.Voting.VotingFragment;
 import com.squareup.picasso.Picasso;
+
+import java.io.File;
 import java.util.List;
 import butterknife.BindView;
 import butterknife.ButterKnife;
@@ -61,12 +63,15 @@ public class CandidateAdapter extends RecyclerView.Adapter<CandidateAdapter.View
              public void onClick(View view) {
 
 
+                /* File logofile = new File(candidateList.get(position).getLogo());
+
+                 int absoluteFile = Integer.parseInt(logofile.getAbsolutePath());*/
                  VotingFragment votingFragment = new VotingFragment();
                  Bundle bundle = new Bundle();
-                 bundle.putString("candidate_id",candidateList.get(position).getCondidateId());
-                 bundle.putString("candidate_father_id",candidateList.get(position).getFather_name());
-                 bundle.putString("candidate_name",candidateList.get(position).getCandidateName());
-                 bundle.putString("image_logo",candidateList.get(position).getCondidateId());
+                 bundle.putString(AppConstant.candidate_id,candidateList.get(position).getCondidateId());
+                 bundle.putString(AppConstant.candidate_father_name,candidateList.get(position).getFather_name());
+                 bundle.putString(AppConstant.candidate_name,candidateList.get(position).getCandidateName());
+                 bundle.putString(AppConstant.image_logo,candidateList.get(position).getLogo());
                  votingFragment.setArguments(bundle);
                  ((AppCompatActivity)context).getSupportFragmentManager().beginTransaction().replace(R.id.main_container,votingFragment).addToBackStack(null).commit();
              }

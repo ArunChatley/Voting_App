@@ -19,6 +19,6 @@ public class NetworkKey {
     public static final String father_name="father_name";
     public static final String logo="logo";
     public static final String message="message";
-    public static final String voting_counter_id="1";
-
+    public static final String condidate_id="condidate_id";
+    public static final String counter="counter";
 }

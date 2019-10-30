@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/primary"
+    android:fillViewport="true">
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical"
@@ -8,8 +15,8 @@
 
     <ImageView
         android:id="@+id/image_candidate"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="@dimen/_150sdp"
+        android:layout_height="@dimen/_150sdp"
         android:layout_marginTop="40dp"
         android:src="@drawable/bjp"
         android:layout_gravity="center_horizontal"/>
@@ -35,7 +42,7 @@
         />
 
     <Button
-        android:id="@+id/vote"
+        android:id="@+id/btn_vote"
         android:layout_width="match_parent"
         android:layout_height="150dp"
         android:layout_marginTop="40dp"
@@ -46,15 +53,17 @@
         android:text="Vote"/>
 
     <Button
-        android:id="@+id/cancel"
+        android:id="@+id/btn_cancel"
         android:layout_width="match_parent"
         android:layout_height="100dp"
         android:background="@color/md_red_A200"
         android:layout_marginLeft="15dp"
         android:layout_marginRight="15dp"
         android:layout_marginTop="30dp"
+        android:layout_marginBottom="30dp"
         android:layout_gravity="bottom"
         android:textSize="25dp"
         android:text="Cancel"/>
 
 </LinearLayout>
+</ScrollView>

@@ -1,6 +1,7 @@
 package com.ritesh.votingapp.CandidateList;
 
 
+import android.app.ProgressDialog;
 import android.content.Context;
 import android.os.Bundle;
 import android.util.Log;
@@ -20,6 +21,7 @@ import com.androidnetworking.interfaces.JSONObjectRequestListener;
 import com.ritesh.votingapp.AppConstants.Config;
 import com.ritesh.votingapp.AppConstants.NetworkKey;
 import com.ritesh.votingapp.R;
+import com.ritesh.votingapp.Utilities.CommonUtility;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -39,7 +41,7 @@ public class CandidateListFragment extends Fragment {
     private Context context;
     private View view;
     private String stHdsID,candidate_Id,hd_society_id,hd_society_name,name,father_name,logo;
-
+    private ProgressDialog dialog;
     private List<CandidateModel> candidateList=new ArrayList<>();
 
 
@@ -61,6 +63,7 @@ public class CandidateListFragment extends Fragment {
         // Inflate the layout for this fragment
         view = inflater.inflate(R.layout.fragment_candidate_list, container, false);
         ButterKnife.bind(this,view);
+        dialog = CommonUtility.custom_loader(context);
 
         Bundle bundle=getArguments();
         stHdsID=bundle.getString(NetworkKey.id);
@@ -69,6 +72,7 @@ public class CandidateListFragment extends Fragment {
     }
 
     private void getCandidateList() {
+        dialog.show();
         candidateList.clear();
         AndroidNetworking.post(Config.GET_CANDIDATE)
                 .addHeaders(NetworkKey.content_Type,NetworkKey.form_url_encoded)
@@ -101,11 +105,13 @@ public class CandidateListFragment extends Fragment {
                            rvCandidateList.setLayoutManager(new LinearLayoutManager(context,LinearLayoutManager.VERTICAL,false));
                            CandidateAdapter candidateAdapter=new CandidateAdapter(candidateList,context);
                            rvCandidateList.setAdapter(candidateAdapter);
+                           dialog.dismiss();
 
                         }
                         if (response.optString(NetworkKey.response_code).equals(String.valueOf(0))) {
 
                             Toast.makeText(context, response.optString(NetworkKey.message), Toast.LENGTH_SHORT).show();
+                            dialog.dismiss();
                         }
 
                     }
@@ -116,6 +122,7 @@ public class CandidateListFragment extends Fragment {
                         Toast.makeText(context, "Something Went Wrong, Try After Some Time", Toast.LENGTH_SHORT).show();
 
                         Log.d("Candidate Error",anError.getErrorBody()+"");
+                        dialog.dismiss();
 
                     }
                 });
