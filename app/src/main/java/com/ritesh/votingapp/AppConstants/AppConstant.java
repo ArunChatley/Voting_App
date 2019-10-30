@@ -9,4 +9,7 @@ public class AppConstant {
     public static final String counter="1";
     public static final String logo_file="logo.txt";
     public static final String responseCode="200";
+    public static final String HdsState="HdsState";
+    public static final String vote="VOTE";
+    public static final String PREF_DATA ="MY_Data" ;
 }

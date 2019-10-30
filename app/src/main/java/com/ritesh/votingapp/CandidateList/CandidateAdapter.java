@@ -72,6 +72,7 @@ public class CandidateAdapter extends RecyclerView.Adapter<CandidateAdapter.View
                  bundle.putString(AppConstant.candidate_father_name,candidateList.get(position).getFather_name());
                  bundle.putString(AppConstant.candidate_name,candidateList.get(position).getCandidateName());
                  bundle.putString(AppConstant.image_logo,candidateList.get(position).getLogo());
+                 bundle.putString(AppConstant.HdsState,candidateList.get(position).getHdsState());
                  votingFragment.setArguments(bundle);
                  ((AppCompatActivity)context).getSupportFragmentManager().beginTransaction().replace(R.id.main_container,votingFragment).addToBackStack(null).commit();
              }

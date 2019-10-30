@@ -5,6 +5,7 @@ import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.os.Bundle;
+import android.os.CountDownTimer;
 import android.os.Handler;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -18,6 +19,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
 
 import com.androidnetworking.AndroidNetworking;
 import com.androidnetworking.common.Priority;
@@ -28,6 +30,7 @@ import com.ritesh.votingapp.AppConstants.Config;
 import com.ritesh.votingapp.AppConstants.NetworkKey;
 import com.ritesh.votingapp.CandidateList.CandidateListFragment;
 import com.ritesh.votingapp.CandidateList.CandidateModel;
+import com.ritesh.votingapp.MainActivity;
 import com.ritesh.votingapp.R;
 import com.ritesh.votingapp.Utilities.CommonUtility;
 import com.squareup.picasso.Picasso;
@@ -60,7 +63,7 @@ public class VotingFragment extends Fragment {
     private Context context;
     private String candidate_Id, candidate_name, father_name;
     private List<CandidateModel> candidateList = new ArrayList<>();
-    private String logo;
+    private String logo,HdsState;
     private ProgressDialog dialog;
 
 
@@ -84,6 +87,7 @@ public class VotingFragment extends Fragment {
         candidate_Id = bundle.getString(AppConstant.candidate_id);
         father_name = bundle.getString(AppConstant.candidate_father_name);
         candidate_name = bundle.getString(AppConstant.candidate_name);
+        HdsState = bundle.getString(AppConstant.HdsState);
 
         txtFatherName.setText(father_name);
         txtCandidateName.setText(candidate_name);
@@ -131,7 +135,24 @@ public class VotingFragment extends Fragment {
 
                 break;
             case R.id.btn_cancel:
-//                getFragmentManager().beginTransaction().replace(R.id.main_container, new CandidateListFragment()).commit();
+               CandidateListFragment candidateListFragment=new CandidateListFragment();
+//                 Bundle bundle = new Bundle();
+//                bundle.putString(AppConstant.HdsState,HdsState);
+//                candidateListFragment.setArguments(bundle);
+
+
+
+               /* FragmentManager fm = getFragmentManager();
+                fm.addOnBackStackChangedListener(new FragmentManager.OnBackStackChangedListener() {
+                    @Override
+                    public void onBackStackChanged() {
+                        if(getFragmentManager().getBackStackEntryCount() == 0)
+                            ((AppCompatActivity)context).finish();
+                    }
+                });*/
+
+
+                getFragmentManager().beginTransaction().replace(R.id.main_container, candidateListFragment).addToBackStack(null).commit();
 
                 break;
         }
@@ -151,8 +172,8 @@ public class VotingFragment extends Fragment {
                     public void onResponse(JSONObject response) {
                         if (response.optString(NetworkKey.response_code).equals(AppConstant.responseCode)) {
                             Log.d("VoteResponse", response + "");
-                            Toast.makeText(context, "Voting Successful", Toast.LENGTH_SHORT).show();
-                            Toast.makeText(context, "Next Voter try after 5 seconds", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(context, response.optString(NetworkKey.message), Toast.LENGTH_SHORT).show();
+//                            Toast.makeText(context, "Next Voter try after 5 seconds", Toast.LENGTH_SHORT).show();
 
                             btnVote.setEnabled(false);
                             dialog.dismiss();
@@ -171,14 +192,35 @@ public class VotingFragment extends Fragment {
                 });
 
 
-        new Handler().postDelayed(new Runnable() {
+
+        new CountDownTimer(6000, 1000) {
+
+            public void onTick(long millisUntilFinished) {
+//                textViewTimer.setText("seconds remaining for OTP : " + millisUntilFinished / 1000);
+
+
+                btnVote.setText("00:" + millisUntilFinished / 1000);
+
+                btnVote.setEnabled(false);
+            }
+
+            public void onFinish() {
+                btnVote.setEnabled(true);
+                btnVote.setText(AppConstant.vote);
+            }
+        }.start();
+
+
+
+
+        /*new Handler().postDelayed(new Runnable() {
             @Override
             public void run() {
 
                 btnVote.setEnabled(true);
 
             }
-        }, 5000);
+        }, 5000);*/
 
         /*final Timer timer=new Timer();
         timer.scheduleAtFixedRate(new TimerTask() {
@@ -196,4 +238,7 @@ public class VotingFragment extends Fragment {
     }*/
 
     }
+
+
+
 }

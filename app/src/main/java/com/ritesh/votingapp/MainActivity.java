@@ -26,5 +26,22 @@ public class MainActivity extends AppCompatActivity {
 
     }
 
+    @Override
+    public void onBackPressed() {
+        getSupportFragmentManager().beginTransaction().add(R.id.main_container,new ElectionFragment()).commit();
+
+    }
+
+
+    /*@Override
+    public void onBackPressed() {
+        if(getFragmentManager().getBackStackEntryCount() == 0) {
+            super.onBackPressed();
+        }
+        else {
+            getFragmentManager().popBackStack();
+        }
+    }*/
+
 
 }

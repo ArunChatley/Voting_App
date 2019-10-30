@@ -16,6 +16,7 @@ import androidx.fragment.app.FragmentTransaction;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.ritesh.votingapp.AppConstants.NetworkKey;
+import com.ritesh.votingapp.AppConstants.ShredPref;
 import com.ritesh.votingapp.CandidateList.CandidateListFragment;
 import com.ritesh.votingapp.R;
 import com.squareup.picasso.Picasso;
@@ -67,6 +68,8 @@ public class HdsAdapter extends RecyclerView.Adapter<HdsAdapter.ViewHolder> {
             @Override
             public void onClick(View v) {
 
+
+                ShredPref.savedSharedHds(context ,"hds", myList.get(position).getStSociteyID());
                 CandidateListFragment candidateListFragment = new CandidateListFragment();
                 Bundle bundle = new Bundle();
                 bundle.putString(NetworkKey.id, myList.get(position).getStSociteyID());

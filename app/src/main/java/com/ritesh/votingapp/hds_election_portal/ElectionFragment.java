@@ -22,6 +22,7 @@ import com.androidnetworking.error.ANError;
 import com.androidnetworking.interfaces.JSONObjectRequestListener;
 import com.ritesh.votingapp.AppConstants.Config;
 import com.ritesh.votingapp.AppConstants.NetworkKey;
+import com.ritesh.votingapp.AppConstants.ShredPref;
 import com.ritesh.votingapp.R;
 import com.ritesh.votingapp.Utilities.CommonUtility;
 
@@ -69,6 +70,7 @@ public class ElectionFragment extends Fragment {
 
         dialog = CommonUtility.custom_loader(context);
 
+        ShredPref.clearSharedHds(context ,"hds", null);
 
         getSocitey();
 
@@ -103,6 +105,7 @@ public class ElectionFragment extends Fragment {
                                 sociteyList.add(new HdsModel(id,name, address, description, image));
 
                             }
+
                             recyclerView.setLayoutManager(new LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false));
                             HdsAdapter hdsAdapter = new HdsAdapter(sociteyList, context);
                             recyclerView.setAdapter(hdsAdapter);

@@ -8,17 +8,38 @@ public class CandidateModel {
     String CandidateName;
     String father_name;
     String Logo;
+    String HdsState;
+
 
     public CandidateModel() {
     }
 
-    public CandidateModel(String condidateId, String societyId, String societyName, String candidateName, String father_name, String logo) {
+    public CandidateModel(String condidateId, String societyId, String societyName, String candidateName, String father_name, String logo, String hdsState) {
         CondidateId = condidateId;
         SocietyId = societyId;
         SocietyName = societyName;
         CandidateName = candidateName;
         this.father_name = father_name;
         Logo = logo;
+        HdsState = hdsState;
+    }
+
+
+    /* public CandidateModel(String condidateId, String societyId, String societyName, String candidateName, String father_name, String logo) {
+        CondidateId = condidateId;
+        SocietyId = societyId;
+        SocietyName = societyName;
+        CandidateName = candidateName;
+        this.father_name = father_name;
+        Logo = logo;
+    }*/
+
+    public String getHdsState() {
+        return HdsState;
+    }
+
+    public void setHdsState(String hdsState) {
+        HdsState = hdsState;
     }
 
     public String getFather_name() {
