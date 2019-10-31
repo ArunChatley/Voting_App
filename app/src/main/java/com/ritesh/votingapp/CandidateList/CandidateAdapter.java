@@ -62,17 +62,12 @@ public class CandidateAdapter extends RecyclerView.Adapter<CandidateAdapter.View
              @Override
              public void onClick(View view) {
 
-
-                /* File logofile = new File(candidateList.get(position).getLogo());
-
-                 int absoluteFile = Integer.parseInt(logofile.getAbsolutePath());*/
                  VotingFragment votingFragment = new VotingFragment();
                  Bundle bundle = new Bundle();
                  bundle.putString(AppConstant.candidate_id,candidateList.get(position).getCondidateId());
                  bundle.putString(AppConstant.candidate_father_name,candidateList.get(position).getFather_name());
                  bundle.putString(AppConstant.candidate_name,candidateList.get(position).getCandidateName());
                  bundle.putString(AppConstant.image_logo,candidateList.get(position).getLogo());
-                 bundle.putString(AppConstant.HdsState,candidateList.get(position).getHdsState());
                  votingFragment.setArguments(bundle);
                  ((AppCompatActivity)context).getSupportFragmentManager().beginTransaction().replace(R.id.main_container,votingFragment).addToBackStack(null).commit();
              }

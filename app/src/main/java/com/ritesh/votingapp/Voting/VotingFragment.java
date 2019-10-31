@@ -1,7 +1,9 @@
 package com.ritesh.votingapp.Voting;
 
+import android.app.AlertDialog;
 import android.app.ProgressDialog;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.os.Bundle;
@@ -65,6 +67,7 @@ public class VotingFragment extends Fragment {
     private List<CandidateModel> candidateList = new ArrayList<>();
     private String logo,HdsState;
     private ProgressDialog dialog;
+    private AlertDialog alertDialog;
 
 
     @Override
@@ -81,46 +84,20 @@ public class VotingFragment extends Fragment {
                              Bundle savedInstanceState) {
         view = inflater.inflate(R.layout.fragment_voting, container, false);
         ButterKnife.bind(this, view);
+
         dialog = CommonUtility.custom_loader(context);
+        alertDialog=CommonUtility.successAlert(context);
 
         Bundle bundle = getArguments();
         candidate_Id = bundle.getString(AppConstant.candidate_id);
         father_name = bundle.getString(AppConstant.candidate_father_name);
         candidate_name = bundle.getString(AppConstant.candidate_name);
         HdsState = bundle.getString(AppConstant.HdsState);
-
         txtFatherName.setText(father_name);
         txtCandidateName.setText(candidate_name);
-
-
-       /* AndroidNetworking.get(Config.GET_PARTICULAR_CANDIDATE)
-                .addQueryParameter(NetworkKey.condidate_id,candidate_Id)
-                .setPriority(Priority.HIGH)
-                .build()
-                .getAsJSONObject(new JSONObjectRequestListener() {
-                    @Override
-                    public void onResponse(JSONObject response) {
-
-                        Log.d("LogoResponse",response+"");
-                        Picasso.with(context).load("https://election.appzilla.in/public/uploads/80787838.png").into(imageCandidate);
-
-                    }
-
-                    @Override
-                    public void onError(ANError anError) {
-
-                        Log.d("LogoError",anError.getErrorBody()+"");
-
-                    }
-                });*/
-
         logo = bundle.getString(AppConstant.image_logo);
         Picasso.with(context).load(logo).into(imageCandidate);
 
-
-////        imageCandidate.setImageResource(logo);
-//        Bitmap bitmap = BitmapFactory.decodeFile(String.valueOf(new File(String.valueOf(logo))));
-//        imageCandidate.setImageBitmap(bitmap);
 
 
         return view;
@@ -135,26 +112,8 @@ public class VotingFragment extends Fragment {
 
                 break;
             case R.id.btn_cancel:
-               CandidateListFragment candidateListFragment=new CandidateListFragment();
-//                 Bundle bundle = new Bundle();
-//                bundle.putString(AppConstant.HdsState,HdsState);
-//                candidateListFragment.setArguments(bundle);
-
-
-
-               /* FragmentManager fm = getFragmentManager();
-                fm.addOnBackStackChangedListener(new FragmentManager.OnBackStackChangedListener() {
-                    @Override
-                    public void onBackStackChanged() {
-                        if(getFragmentManager().getBackStackEntryCount() == 0)
-                            ((AppCompatActivity)context).finish();
-                    }
-                });*/
-
-
-                getFragmentManager().beginTransaction().replace(R.id.main_container, candidateListFragment).addToBackStack(null).commit();
-
-                break;
+                getActivity().onBackPressed();
+            break;
         }
 
 
@@ -172,16 +131,26 @@ public class VotingFragment extends Fragment {
                     public void onResponse(JSONObject response) {
                         if (response.optString(NetworkKey.response_code).equals(AppConstant.responseCode)) {
                             Log.d("VoteResponse", response + "");
-                            Toast.makeText(context, response.optString(NetworkKey.message), Toast.LENGTH_SHORT).show();
-//                            Toast.makeText(context, "Next Voter try after 5 seconds", Toast.LENGTH_SHORT).show();
 
+                            alertDialog.show();
                             btnVote.setEnabled(false);
+                            btnCancel.setEnabled(false);
                             dialog.dismiss();
+
+                           /* AlertDialog alertDialog = new AlertDialog.Builder(context)
+                                    .setPositiveButton("Ok", new DialogInterface.OnClickListener() {
+                                        @Override
+                                        public void onClick(DialogInterface dialog, int which) {
+
+
+
+
+                                        }
+                                    }).create();
+                            alertDialog.setMessage("Voting Process Successfully");
+                            alertDialog.show();*/
                         }
-
-
                     }
-
                     @Override
                     public void onError(ANError anError) {
 
@@ -194,51 +163,21 @@ public class VotingFragment extends Fragment {
 
 
         new CountDownTimer(6000, 1000) {
-
             public void onTick(long millisUntilFinished) {
-//                textViewTimer.setText("seconds remaining for OTP : " + millisUntilFinished / 1000);
-
-
-                btnVote.setText("00:" + millisUntilFinished / 1000);
-
+                btnVote.setText("00:0" + millisUntilFinished / 1000);
                 btnVote.setEnabled(false);
+                btnCancel.setEnabled(false);
+                btnVote.setBackgroundColor(getResources().getColor(R.color.md_grey_600));
+                btnCancel.setBackgroundColor(getResources().getColor(R.color.md_grey_600));
             }
-
             public void onFinish() {
                 btnVote.setEnabled(true);
+                btnCancel.setEnabled(true);
                 btnVote.setText(AppConstant.vote);
+                btnVote.setBackgroundColor(getResources().getColor(R.color.md_green_A400));
+                btnCancel.setBackgroundColor(getResources().getColor(R.color.md_red_A200));
             }
         }.start();
 
-
-
-
-        /*new Handler().postDelayed(new Runnable() {
-            @Override
-            public void run() {
-
-                btnVote.setEnabled(true);
-
-            }
-        }, 5000);*/
-
-        /*final Timer timer=new Timer();
-        timer.scheduleAtFixedRate(new TimerTask() {
-            @Override
-            public void run() {
-
-
-            }
-        },0,5000);
-
-    }*/
-
-    /*public void setImage(Integer bmp){
-        imageCandidate.setImageResource(bmp);
-    }*/
-
     }
-
-
-
 }

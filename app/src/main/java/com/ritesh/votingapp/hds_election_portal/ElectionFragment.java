@@ -8,13 +8,13 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.androidnetworking.AndroidNetworking;
 import com.androidnetworking.common.Priority;
@@ -22,7 +22,6 @@ import com.androidnetworking.error.ANError;
 import com.androidnetworking.interfaces.JSONObjectRequestListener;
 import com.ritesh.votingapp.AppConstants.Config;
 import com.ritesh.votingapp.AppConstants.NetworkKey;
-import com.ritesh.votingapp.AppConstants.ShredPref;
 import com.ritesh.votingapp.R;
 import com.ritesh.votingapp.Utilities.CommonUtility;
 
@@ -42,6 +41,8 @@ public class ElectionFragment extends Fragment {
 
     @BindView(R.id.recycler_view)
     RecyclerView recyclerView;
+    @BindView(R.id.pullToRefresh)
+    SwipeRefreshLayout pullToRefresh;
     private View view;
     private Context context;
     List<HdsModel> sociteyList = new ArrayList<>();
@@ -65,14 +66,21 @@ public class ElectionFragment extends Fragment {
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         view = inflater.inflate(R.layout.fragment_election, container, false);
-        ButterKnife.bind(this,view);
+        ButterKnife.bind(this, view);
 
 
         dialog = CommonUtility.custom_loader(context);
-
-        ShredPref.clearSharedHds(context ,"hds", null);
-
         getSocitey();
+
+        pullToRefresh.setOnRefreshListener(new SwipeRefreshLayout.OnRefreshListener() {
+            @Override
+            public void onRefresh() {
+                getSocitey();
+                pullToRefresh.setRefreshing(false);
+
+            }
+        });
+
 
 
         return view;
@@ -102,7 +110,7 @@ public class ElectionFragment extends Fragment {
                                 description = socityArray.optJSONObject(i).optString(NetworkKey.description);
                                 image = socityArray.optJSONObject(i).optString(NetworkKey.image);
 
-                                sociteyList.add(new HdsModel(id,name, address, description, image));
+                                sociteyList.add(new HdsModel(id, name, address, description, image));
 
                             }
 

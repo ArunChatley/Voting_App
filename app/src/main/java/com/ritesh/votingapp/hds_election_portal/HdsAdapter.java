@@ -68,8 +68,6 @@ public class HdsAdapter extends RecyclerView.Adapter<HdsAdapter.ViewHolder> {
             @Override
             public void onClick(View v) {
 
-
-                ShredPref.savedSharedHds(context ,"hds", myList.get(position).getStSociteyID());
                 CandidateListFragment candidateListFragment = new CandidateListFragment();
                 Bundle bundle = new Bundle();
                 bundle.putString(NetworkKey.id, myList.get(position).getStSociteyID());

@@ -1,7 +1,10 @@
 package com.ritesh.votingapp.Utilities;
 
+import android.app.Activity;
+import android.app.AlertDialog;
 import android.app.ProgressDialog;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.util.Log;
 import android.widget.Toast;
 
@@ -29,6 +32,41 @@ public class CommonUtility {
         dialog.setProgressStyle(ProgressDialog.STYLE_SPINNER);
         dialog.setMessage("Loading");
         return dialog;
+    }
+
+
+    public static AlertDialog successAlert(Context context){
+
+
+
+        AlertDialog alertDialog = new AlertDialog.Builder(context)
+                .setPositiveButton("Ok", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                       dialog.dismiss();
+
+                    }
+                })
+                /*.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+
+                    }
+                })*/
+                .create();
+//        alertDialog.setTitle("Alert");
+        alertDialog.setMessage("Voting Process Successfully");
+
+        /*alertDialog.setButton(AlertDialog.BUTTON_NEUTRAL, "OK",
+                new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int which) {
+                        dialog.dismiss();
+                    }
+                });*/
+
+
+        return alertDialog;
+
     }
 
 
