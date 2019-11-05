@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import com.androidnetworking.AndroidNetworking;
 import com.androidnetworking.error.ANError;
 import com.androidnetworking.interfaces.JSONObjectRequestListener;
+import com.ritesh.votingapp.AppConstants.AppConstant;
 import com.ritesh.votingapp.AppConstants.Config;
 import com.ritesh.votingapp.AppConstants.NetworkKey;
 import com.ritesh.votingapp.CandidateList.CandidateAdapter;
@@ -30,7 +31,7 @@ public class CommonUtility {
 
         final ProgressDialog dialog = new ProgressDialog(context, R.style.MyProgressDialog);
         dialog.setProgressStyle(ProgressDialog.STYLE_SPINNER);
-        dialog.setMessage("Loading");
+        dialog.setMessage(AppConstant.loading);
         return dialog;
     }
 
@@ -40,31 +41,14 @@ public class CommonUtility {
 
 
         AlertDialog alertDialog = new AlertDialog.Builder(context)
-                .setPositiveButton("Ok", new DialogInterface.OnClickListener() {
+                .setPositiveButton(AppConstant.positive_button, new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
                        dialog.dismiss();
-
                     }
                 })
-                /*.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-
-                    }
-                })*/
                 .create();
-//        alertDialog.setTitle("Alert");
-        alertDialog.setMessage("Voting Process Successfully");
-
-        /*alertDialog.setButton(AlertDialog.BUTTON_NEUTRAL, "OK",
-                new DialogInterface.OnClickListener() {
-                    public void onClick(DialogInterface dialog, int which) {
-                        dialog.dismiss();
-                    }
-                });*/
-
-
+        alertDialog.setMessage(AppConstant.success_vote);
         return alertDialog;
 
     }

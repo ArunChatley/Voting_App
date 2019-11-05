@@ -20,6 +20,7 @@ import com.androidnetworking.AndroidNetworking;
 import com.androidnetworking.common.Priority;
 import com.androidnetworking.error.ANError;
 import com.androidnetworking.interfaces.JSONObjectRequestListener;
+import com.ritesh.votingapp.AppConstants.AppConstant;
 import com.ritesh.votingapp.AppConstants.Config;
 import com.ritesh.votingapp.AppConstants.NetworkKey;
 import com.ritesh.votingapp.R;
@@ -85,7 +86,7 @@ public class ElectionFragment extends Fragment {
 
         return view;
     }
-
+/*get the socitey list in the which election occurs*/
     private void getSocitey() {
         dialog.show();
         sociteyList.clear();
@@ -99,8 +100,7 @@ public class ElectionFragment extends Fragment {
                         if (response.optString(NetworkKey.response_code).equals(String.valueOf(200))) {
 
                             JSONArray socityArray = response.optJSONArray(NetworkKey.housing_development_socity);
-                            Log.d("soct", socityArray + "");
-                            Log.i("Reponse", response + "");
+                            Log.i(AppConstant.election_response, response + "");
 
                             for (int i = 0; i < socityArray.length(); i++) {
 
@@ -129,11 +129,10 @@ public class ElectionFragment extends Fragment {
                     @Override
                     public void onError(ANError anError) {
 
-                        Log.i("Error", anError.getErrorBody() + "");
-                        Log.i("Error", anError.getErrorCode() + "");
+                        Log.i(AppConstant.election_error, anError.getErrorBody() + "");
 
                         dialog.dismiss();
-                        Toast.makeText(context, "Something Went Wrong, Try After Sometime", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(context, AppConstant.something_wrong, Toast.LENGTH_SHORT).show();
 
                     }
                 });

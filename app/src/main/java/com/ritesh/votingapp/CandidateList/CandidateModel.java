@@ -25,15 +25,6 @@ public class CandidateModel {
     }
 
 
-    /* public CandidateModel(String condidateId, String societyId, String societyName, String candidateName, String father_name, String logo) {
-        CondidateId = condidateId;
-        SocietyId = societyId;
-        SocietyName = societyName;
-        CandidateName = candidateName;
-        this.father_name = father_name;
-        Logo = logo;
-    }*/
-
     public String getHdsState() {
         return HdsState;
     }

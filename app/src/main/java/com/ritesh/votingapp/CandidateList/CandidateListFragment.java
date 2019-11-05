@@ -19,6 +19,7 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 import com.androidnetworking.AndroidNetworking;
 import com.androidnetworking.error.ANError;
 import com.androidnetworking.interfaces.JSONObjectRequestListener;
+import com.ritesh.votingapp.AppConstants.AppConstant;
 import com.ritesh.votingapp.AppConstants.Config;
 import com.ritesh.votingapp.AppConstants.NetworkKey;
 import com.ritesh.votingapp.R;
@@ -43,10 +44,9 @@ public class CandidateListFragment extends Fragment {
     SwipeRefreshLayout pullToRefresh;
     private Context context;
     private View view;
-    private String stHdsID, candidate_Id, hd_society_id, hd_society_name, name, father_name, logo, hdsState;
+    private String stHdsID, candidate_Id, hd_society_id, hd_society_name, name, father_name, logo;
     private ProgressDialog dialog;
     private List<CandidateModel> candidateList = new ArrayList<>();
-    private String title;
 
 
     @Override
@@ -87,7 +87,7 @@ public class CandidateListFragment extends Fragment {
         return view;
     }
 
-
+ /*for getting the all candidate list which are eligible for elections*/
     private void getCandidateList() {
         dialog.show();
         candidateList.clear();
@@ -101,7 +101,7 @@ public class CandidateListFragment extends Fragment {
 
                         if (response.optString(NetworkKey.response_code).equals(String.valueOf(200))) {
 
-                            Log.d("Candidate response", response + "");
+                            Log.d(AppConstant.candidate_response, response + "");
 
 
                             JSONArray condidateArray = response.optJSONArray(NetworkKey.condidate_list);
@@ -136,9 +136,9 @@ public class CandidateListFragment extends Fragment {
                     @Override
                     public void onError(ANError anError) {
 
-                        Toast.makeText(context, "Something Went Wrong, Try After Some Time", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(context, AppConstant.something_wrong, Toast.LENGTH_SHORT).show();
 
-                        Log.d("Candidate Error", anError.getErrorBody() + "");
+                        Log.d(AppConstant.candidate_error, anError.getErrorBody() + "");
                         dialog.dismiss();
 
                     }

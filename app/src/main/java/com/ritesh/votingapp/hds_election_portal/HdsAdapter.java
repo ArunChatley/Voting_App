@@ -7,16 +7,12 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.fragment.app.FragmentManager;
-import androidx.fragment.app.FragmentTransaction;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.ritesh.votingapp.AppConstants.NetworkKey;
-import com.ritesh.votingapp.AppConstants.ShredPref;
 import com.ritesh.votingapp.CandidateList.CandidateListFragment;
 import com.ritesh.votingapp.R;
 import com.squareup.picasso.Picasso;

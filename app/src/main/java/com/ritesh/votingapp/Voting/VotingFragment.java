@@ -64,8 +64,7 @@ public class VotingFragment extends Fragment {
     Button btnCancel;
     private Context context;
     private String candidate_Id, candidate_name, father_name;
-    private List<CandidateModel> candidateList = new ArrayList<>();
-    private String logo,HdsState;
+    private String logo;
     private ProgressDialog dialog;
     private AlertDialog alertDialog;
 
@@ -92,7 +91,6 @@ public class VotingFragment extends Fragment {
         candidate_Id = bundle.getString(AppConstant.candidate_id);
         father_name = bundle.getString(AppConstant.candidate_father_name);
         candidate_name = bundle.getString(AppConstant.candidate_name);
-        HdsState = bundle.getString(AppConstant.HdsState);
         txtFatherName.setText(father_name);
         txtCandidateName.setText(candidate_name);
         logo = bundle.getString(AppConstant.image_logo);
@@ -130,31 +128,18 @@ public class VotingFragment extends Fragment {
                     @Override
                     public void onResponse(JSONObject response) {
                         if (response.optString(NetworkKey.response_code).equals(AppConstant.responseCode)) {
-                            Log.d("VoteResponse", response + "");
+                            Log.d(AppConstant.voteResponse, response + "");
 
                             alertDialog.show();
                             btnVote.setEnabled(false);
                             btnCancel.setEnabled(false);
                             dialog.dismiss();
-
-                           /* AlertDialog alertDialog = new AlertDialog.Builder(context)
-                                    .setPositiveButton("Ok", new DialogInterface.OnClickListener() {
-                                        @Override
-                                        public void onClick(DialogInterface dialog, int which) {
-
-
-
-
-                                        }
-                                    }).create();
-                            alertDialog.setMessage("Voting Process Successfully");
-                            alertDialog.show();*/
                         }
                     }
                     @Override
                     public void onError(ANError anError) {
 
-                        Log.d("VoteError", anError.getErrorBody() + "");
+                        Log.d(AppConstant.Vote_Error, anError.getErrorBody() + "");
                         dialog.dismiss();
 
                     }
@@ -164,7 +149,7 @@ public class VotingFragment extends Fragment {
 
         new CountDownTimer(6000, 1000) {
             public void onTick(long millisUntilFinished) {
-                btnVote.setText("00:0" + millisUntilFinished / 1000);
+                btnVote.setText(AppConstant.count_const + millisUntilFinished / 1000);
                 btnVote.setEnabled(false);
                 btnCancel.setEnabled(false);
                 btnVote.setBackgroundColor(getResources().getColor(R.color.md_grey_600));
